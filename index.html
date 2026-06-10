@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSC Prep Hub – Your Daily Preparation Companion</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h1>🎯 UPSC Hub</h1>
+    <p>Your Daily Prep Companion</p>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Overview</div>
+    <div class="nav-item active" data-page="dashboard">
+      <span class="icon">📊</span> Dashboard
+    </div>
+
+    <div class="nav-section-title">Daily Study</div>
+    <div class="nav-item" data-page="editorial">
+      <span class="icon">📰</span> The Hindu Editorial
+    </div>
+    <div class="nav-item" data-page="currentaffairs">
+      <span class="icon">🌐</span> Current Affairs
+    </div>
+    <div class="nav-item" data-page="quiz">
+      <span class="icon">🎯</span> Daily Quiz
+    </div>
+
+    <div class="nav-section-title">Preparation</div>
+    <div class="nav-item" data-page="syllabus">
+      <span class="icon">📚</span> Syllabus Tracker
+    </div>
+    <div class="nav-item" data-page="notes">
+      <span class="icon">📝</span> My Notes
+    </div>
+    <div class="nav-item" data-page="mains">
+      <span class="icon">✍️</span> Mains Practice
+    </div>
+
+    <div class="nav-section-title">Resources</div>
+    <div class="nav-item" data-page="resources">
+      <span class="icon">🔗</span> Books & Links
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    UPSC 2026 – Stay Consistent ✨
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <button class="btn-icon" id="menuToggle" style="display:none">☰</button>
+      <div id="pageTitle" class="page-title">📊 Dashboard</div>
+    </div>
+    <div class="header-right">
+      <span class="text-sm text-muted" id="today-date"></span>
+      <button class="btn-icon" id="toggleDark" title="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- DASHBOARD PAGE -->
+    <div class="page active" id="page-dashboard">
+      <!-- Streak + stats -->
+      <div class="grid-4 mb-16" style="margin-bottom:20px">
+        <div class="streak-card">
+          <div>
+            <div class="streak-num" id="dash-streak">0</div>
+            <div class="streak-label">Day Streak 🔥</div>
+            <div class="streak-sub">Keep it up!</div>
+          </div>
+          <div style="font-size:3rem">🔥</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">📚</div>
+          <div>
+            <div class="stat-value" id="dash-topics-done">0</div>
+            <div class="stat-label">Topics Completed</div>
+            <div class="progress-bar">
+              <div class="progress-fill green" id="dash-progress" style="width:0%"></div>
+            </div>
+            <div class="text-sm text-muted mt-4" id="dash-topics-pct">0% done</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">🎯</div>
+          <div>
+            <div class="stat-value" id="dash-avg-score">0%</div>
+            <div class="stat-label">Avg Quiz Score</div>
+            <div class="text-sm text-muted mt-4"><span id="dash-quizzes">0</span> quizzes taken</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">📰</div>
+          <div>
+            <div class="stat-value">3</div>
+            <div class="stat-label">Editorials Today</div>
+            <div class="text-sm text-muted mt-4">Read &amp; annotate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions + today tasks -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Today's Tasks</div>
+            <span class="badge badge-orange">Jun 8</span>
+          </div>
+          <div class="today-tasks">
+            <div class="task-item"><span class="task-pending">⬜</span> Read The Hindu Editorial</div>
+            <div class="task-item"><span class="task-pending">⬜</span> Take Daily Quiz (10 Questions)</div>
+            <div class="task-item"><span class="task-pending">⬜</span> Note 5 Current Affairs</div>
+            <div class="task-item"><span class="task-pending">⬜</span> Write 1 Mains Answer</div>
+            <div class="task-item"><span class="task-pending">⬜</span> Revise 2 Syllabus Topics</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick Access</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <button class="btn btn-primary" onclick="showPage('editorial')" style="text-align:left">
+              📰 Today's Hindu Editorial →
+            </button>
+            <button class="btn btn-accent" onclick="showPage('quiz')" style="text-align:left">
+              🎯 Start Daily Quiz →
+            </button>
+            <button class="btn btn-ghost" onclick="showPage('currentaffairs')" style="text-align:left">
+              🌐 Current Affairs Update →
+            </button>
+            <button class="btn btn-ghost" onclick="showPage('mains')" style="text-align:left">
+              ✍️ Mains Answer Writing →
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Important Dates</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${[
+              ['UPSC Prelims 2026', 'May 25, 2026', 'orange'],
+              ['UPSC Notification', 'Feb 2026', 'blue'],
+              ['UPSC Mains 2025', 'Sep 2025', 'green'],
+              ['Current Affairs Cutoff', '6 months before exam', 'gray']
+            ].map(([event, date, color]) => `
+              <div class="flex-between" style="padding:6px 0;border-bottom:1px solid var(--border)">
+                <span class="text-sm">${event}</span>
+                <span class="badge badge-${color}">${date}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">UPSC Exam Structure</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:0.85rem">
+            <div class="flex-between" style="padding:5px 0;border-bottom:1px solid var(--border)">
+              <span>Stage 1 – Prelims</span><span class="badge badge-blue">Objective (2 Papers)</span>
+            </div>
+            <div class="flex-between" style="padding:5px 0;border-bottom:1px solid var(--border)">
+              <span>Stage 2 – Mains</span><span class="badge badge-orange">9 Papers (Descriptive)</span>
+            </div>
+            <div class="flex-between" style="padding:5px 0;border-bottom:1px solid var(--border)">
+              <span>Stage 3 – Interview</span><span class="badge badge-green">275 Marks</span>
+            </div>
+            <div class="flex-between" style="padding:5px 0">
+              <span>Total (Mains+Interview)</span><span class="badge badge-blue">2025 Marks</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motivational quote -->
+      <div class="card mt-20" style="background:linear-gradient(135deg,#283593,#1a237e);color:white;text-align:center;padding:24px" id="quote-card">
+        <div style="font-size:1.1rem;font-style:italic;line-height:1.6" id="daily-quote"></div>
+        <div class="mt-8" style="opacity:0.6;font-size:0.8rem" id="daily-quote-author"></div>
+      </div>
+    </div>
+
+    <!-- EDITORIAL PAGE -->
+    <div class="page" id="page-editorial">
+      <div class="hindu-link-bar">
+        <div class="hindu-logo">
+          🗞️ The Hindu – Today's Editorials
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:0.8rem;opacity:0.85">Read full paper online:</span>
+          <a href="https://www.thehindu.com/opinion/editorial/" target="_blank" rel="noopener" class="btn" style="background:white;color:#c62828;padding:6px 14px;font-size:0.85rem;font-weight:700;border-radius:6px">
+            Open The Hindu →
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px" class="card">
+        <div style="font-size:0.85rem;line-height:1.6;color:var(--text-muted)">
+          <strong style="color:var(--text)">How to use this section:</strong>
+          Read the editorial summaries below, note key vocabulary, and jot your own analysis. The Hindu editorial is crucial for GS Mains,
+          Essay, and improving your understanding of governance, economy, and IR. Aim to read <strong>2-3 editorials daily</strong> and
+          make notes in your own words.
+        </div>
+      </div>
+
+      <div id="editorials-container"></div>
+    </div>
+
+    <!-- QUIZ PAGE -->
+    <div class="page" id="page-quiz">
+      <div id="quiz-container"></div>
+    </div>
+
+    <!-- CURRENT AFFAIRS PAGE -->
+    <div class="page" id="page-currentaffairs">
+      <div class="card mb-16">
+        <div class="flex-between">
+          <div>
+            <div class="card-title">Daily Current Affairs</div>
+            <div class="card-subtitle">Curated important events for UPSC preparation</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <a href="https://pib.gov.in" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">PIB India</a>
+            <a href="https://www.thehindu.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">The Hindu</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-16" style="background:#e8f5e9;border-color:#a5d6a7">
+        <div style="font-size:0.85rem;color:#2e7d32;line-height:1.6">
+          <strong>Smart reading strategy:</strong> For each news item, ask yourself —
+          (1) What happened? (2) Why does it matter? (3) Which GS paper is relevant?
+          (4) Any constitutional/legal angle? (5) India's position/stake?
+        </div>
+      </div>
+
+      <div id="ca-container"></div>
+    </div>
+
+    <!-- SYLLABUS PAGE -->
+    <div class="page" id="page-syllabus">
+      <div class="card mb-16">
+        <div class="flex-between">
+          <div>
+            <div class="card-title">UPSC CSE Syllabus Tracker</div>
+            <div class="card-subtitle">Click a topic to cycle: Not Started → In Progress → Done</div>
+          </div>
+          <a href="https://upsc.gov.in/examinations/upsc-civil-services" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Official Syllabus →</a>
+        </div>
+      </div>
+      <div id="syllabus-container"></div>
+    </div>
+
+    <!-- NOTES PAGE -->
+    <div class="page" id="page-notes">
+      <div class="card mb-16">
+        <div class="card-title">My Study Notes</div>
+        <div class="card-subtitle">All notes are saved locally in your browser. Write structured, concise notes.</div>
+      </div>
+      <div id="notes-container"></div>
+    </div>
+
+    <!-- MAINS PAGE -->
+    <div class="page" id="page-mains">
+      <div id="mains-container"></div>
+    </div>
+
+    <!-- RESOURCES PAGE -->
+    <div class="page" id="page-resources">
+      <div id="resources-container"></div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="quiz-data.js"></script>
+<script src="app.js"></script>
+<script>
+  // Set today's date in header
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long', month: 'short', day: 'numeric', year: 'numeric'
+  });
+
+  // Show menu button on mobile
+  if (window.innerWidth < 900) {
+    document.getElementById('menuToggle').style.display = 'block';
+  }
+
+  // Render mains + resources on page load
+  renderMainsPractice();
+  renderResources();
+
+  // Daily motivational quotes
+  const QUOTES = [
+    { q: "Success is not final, failure is not fatal: it is the courage to continue that counts.", a: "Winston Churchill" },
+    { q: "The future belongs to those who believe in the beauty of their dreams.", a: "Eleanor Roosevelt" },
+    { q: "It does not matter how slowly you go as long as you do not stop.", a: "Confucius" },
+    { q: "Believe you can and you're halfway there.", a: "Theodore Roosevelt" },
+    { q: "The only way to do great work is to love what you do.", a: "Steve Jobs" },
+    { q: "Education is the most powerful weapon which you can use to change the world.", a: "Nelson Mandela" },
+    { q: "Dream is not that which you see while sleeping, it is something that does not let you sleep.", a: "A.P.J. Abdul Kalam" },
+    { q: "If you are working on something that you really care about, you don't have to be pushed. The vision pulls you.", a: "Steve Jobs" },
+    { q: "The harder the conflict, the more glorious the triumph.", a: "Thomas Paine" },
+    { q: "An investment in knowledge pays the best interest.", a: "Benjamin Franklin" }
+  ];
+
+  const todayQuote = QUOTES[new Date().getDay() % QUOTES.length];
+  document.getElementById('daily-quote').textContent = `"${todayQuote.q}"`;
+  document.getElementById('daily-quote-author').textContent = `— ${todayQuote.a}`;
+</script>
+</body>
+</html>
